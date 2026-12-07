@@ -1,0 +1,22 @@
+# Task 3: scheduled workflow - runs every day at midnight UTC
+name: Scheduled build
+
+on:
+  schedule:
+    # minute hour day-of-month month day-of-week  (always UTC)
+    - cron: "0 0 * * *"
+  # Manual "Run workflow" button, so the job can be tested without waiting for midnight
+  workflow_dispatch:
+
+jobs:
+  scheduled:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v5
+
+      - name: Report
+        run: |
+          echo "Triggered by: ${{ github.event_name }}"
+          echo "Run time (UTC): $(date -u '+%Y-%m-%d %H:%M:%S')"
+          echo "Scheduled build completed successfully!"
