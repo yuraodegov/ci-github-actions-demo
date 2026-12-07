@@ -1,0 +1,2 @@
+# The tests use only the Python standard library (unittest).
+# Add third-party packages here when the code needs them.

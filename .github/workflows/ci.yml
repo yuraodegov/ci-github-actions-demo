@@ -1,4 +1,4 @@
-# Task 1: basic CI workflow - runs on every push to the main branch
+# Tasks 1 + 2: CI workflow - runs on every push to the main branch
 name: CI
 
 on:
@@ -6,6 +6,7 @@ on:
     branches: [main]
 
 jobs:
+  # Task 1: the simplest possible job
   hello:
     runs-on: ubuntu-latest
     steps:
@@ -15,3 +16,25 @@ jobs:
 
       - name: Say hello
         run: echo "Hello, CI with GitHub Actions!"
+
+  # Task 2: run the unit tests
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v5
+
+      # Install the requested Python version on the runner
+      - name: Set up Python 3.9
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.9"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # -v prints every test with its result
+      - name: Run tests
+        run: python -m unittest discover -v
